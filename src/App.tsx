@@ -10,7 +10,7 @@ const navItems = [
 ] as const;
 
 const gallery = [
-  { src: "/assets/gallery-1.jpg", position: "50% 22%", label: "L’élégance d’un instant" },
+  { src: "/DSC_8140.jpg", position: "50% 22%", label: "L’élégance d’un instant" },
   { src: "/assets/gallery-2.jpg", position: "50% 22%", label: "Main dans la main" },
   { src: "/assets/gallery-3.jpg", position: "50% 22%", label: "Nos promesses" },
   { src: "/assets/gallery-4.jpg", position: "50% 25%", label: "Pour toujours" },
