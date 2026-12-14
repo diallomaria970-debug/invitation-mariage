@@ -13,13 +13,12 @@ export default defineConfig(({ mode }) => {
   const emitSourcemaps = mode === 'development'
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
-    build: {
+    base: '/invitation-mariage/', build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
@@ -658,7 +657,7 @@ function figmaLinkedPackageSourcemaps(): Plugin {
         const mapFile = path.resolve(path.dirname(file), url)
         return { map: JSON.parse(fs.readFileSync(mapFile, 'utf8')), mapDir: path.dirname(mapFile) }
       }
-    } catch {}
+    } catch { }
     // Without a usable input map, map every line to itself.
     const mappings = code.split('\n').map((_, i) => (i ? 'AACA' : 'AAAA'))
     const map = { version: 3, sources: [file], sourcesContent: [code], names: [], mappings: mappings.join(';') }
@@ -712,7 +711,7 @@ function figmaPublicDirSync(): Plugin {
               seenFiles.add(full)
             }
           }
-        } catch {}
+        } catch { }
       }
       seedExisting(resolvedPublicDir)
 
@@ -767,7 +766,7 @@ function figmaPublicDirSync(): Plugin {
             }
             await sync
           }
-        } catch {}
+        } catch { }
         next()
       })
     },
